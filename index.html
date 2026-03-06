@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 IRREGULAR VERBS · ultimate 5in1 · лови падающие глаголы</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #0c1d2e 0%, #1f3447 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .mega-box {
+            max-width: 1450px;
+            width: 100%;
+            background: rgba(0, 12, 24, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 3.5rem;
+            padding: 2rem 1.8rem;
+            border: 4px solid #f2bf60;
+            box-shadow: 0 30px 45px #000000cc;
+        }
+        h1 {
+            font-size: 3rem;
+            text-align: center;
+            color: #f8ce6e;
+            text-shadow: 0 6px 0 #8e632a, 0 12px 20px black;
+            letter-spacing: 3px;
+        }
+        .subhead {
+            text-align: center;
+            color: #c6e2ff;
+            font-size: 1.4rem;
+            margin-bottom: 1.8rem;
+        }
+        .navbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.7rem 1.4rem;
+            margin-bottom: 2.5rem;
+        }
+        .navbtn {
+            background: #2d4c63;
+            border: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            color: #ecf5ff;
+            cursor: pointer;
+            border: 2px solid #c7a24f;
+            box-shadow: 0 5px 0 #17323f;
+            transition: 0.1s;
+        }
+        .navbtn.active {
+            background: #f0c048;
+            color: #1b2c38;
+            border-color: #ffdfa0;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 #9e762b;
+        }
+        .game-panel {
+            display: none;
+            animation: fade 0.2s;
+        }
+        .game-panel.active-panel { display: block; }
+        @keyframes fade { from { opacity:0.3; } to { opacity:1; } }
+        .arena {
+            background: #1d3142d9;
+            border-radius: 2.8rem;
+            padding: 2rem 1.8rem;
+            border: 3px solid #f0bc53;
+        }
+
+        /* ---------- БАЗОВЫЕ КНОПКИ ---------- */
+        .reset-mini {
+            background: #8f6c31;
+            border: none;
+            border-radius: 40px;
+            padding: 0.7rem 2rem;
+            font-size: 1.3rem;
+            color: white;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ---------- СТРЕЛЯЛКИ ---------- */
+        .shooter-target {
+            background: #103145;
+            border-radius: 70px;
+            padding: 2rem;
+            border: 5px solid #f1b950;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .target-v1 { font-size: 5rem; font-weight: 800; color: #ffea9e; text-shadow: 0 5px 0 #916a2a; }
+        .target-trans { font-size: 2rem; color: #b2d9ff; }
+        .shooter-row {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem;
+        }
+        .shooter-input {
+            background: #0f202b; border: 4px solid #dba23d; border-radius: 50px;
+            padding: 1rem 1.8rem; font-size: 1.8rem; width: 240px; color: white;
+            text-align: center;
+        }
+        .shoot-btn {
+            background: #e5aa3a; border: none; border-radius: 60px; padding: 1rem 3rem;
+            font-size: 2rem; font-weight: bold; cursor: pointer; box-shadow: 0 6px 0 #936f2d;
+        }
+
+        /* ---------- КРОССВОРД ---------- */
+        .cross-grid {
+            display: grid; grid-template-columns: repeat(15, 42px); gap: 3px;
+            background: #1d3647; padding: 10px; border-radius: 30px; justify-content: center;
+        }
+        .cross-cell {
+            width: 42px; height: 42px; background: #28475e; border: 2px solid #d4aa55;
+            display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+            font-weight: bold; color: #fff2c9; border-radius: 8px;
+        }
+        .cross-cell.highlight { background: #6ca53a; border-color: #faffb5; color: #14200b; }
+        .wordbank {
+            display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center;
+            margin: 2rem 0 1rem; background: #253f51; padding: 1.5rem; border-radius: 50px;
+        }
+        .wordtoken {
+            background: #30576e; padding: 0.4rem 1.8rem; border-radius: 40px; font-size: 1.3rem;
+            color: #fbe2ae; border: 2px solid #f0b753; cursor: pointer;
+        }
+        .wordtoken.found { background: #3f8045; color: #deffcf; text-decoration: line-through 2px #bbff99; pointer-events: none; }
+
+        /* ---------- МЕМОРИ (3 раунда) ---------- */
+        .round-tabs {
+            display: flex; justify-content: center; gap: 1rem; margin-bottom: 1.5rem;
+        }
+        .round-btn {
+            background: #2f556b; border: none; padding: 0.6rem 2rem; font-size: 1.5rem;
+            border-radius: 40px; color: #fed98f; font-weight: bold; cursor: pointer; border: 2px solid #d6a748;
+        }
+        .round-btn.active-round { background: #eab442; color: #142e3b; }
+        .memory-grid {
+            display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.8rem;
+        }
+        .memory-card {
+            background: #1d3f57; border: 3px solid #dbaa48; border-radius: 24px; aspect-ratio: 1/0.9;
+            display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+            color: #fce2b5; padding: 0.3rem; box-shadow: 0 6px 0 #0e2632; cursor: pointer;
+        }
+        .memory-card.matched { background: #428751; border-color: #b5ff96; transform: translateY(4px); box-shadow: 0 2px 0 #23552d; pointer-events: none; }
+        .memory-card.flipped { background: #4f7c9c; border-color: #ffe394; transform: translateY(4px); }
+        .memory-stats { display: flex; justify-content: space-between; color: #fbda96; font-size: 1.5rem; margin: 1rem 0 0.5rem; }
+
+        /* ---------- ШАРИКИ ---------- */
+        .balloon-header { font-size: 2.8rem; color: #ffe394; text-align: center; margin-bottom: 1rem; }
+        .balloon-field {
+            background: #133041; border-radius: 60px; padding: 2rem; min-height: 270px;
+            display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 1.2rem;
+        }
+        .balloon {
+            background: #c54b4b; width: 110px; height: 140px; border-radius: 50% 50% 40% 40%;
+            display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 800;
+            color: white; text-shadow: 0 2px 0 black; box-shadow: 0 10px 0 #712b2b; animation: float 2s infinite alternate; cursor: pointer;
+        }
+        @keyframes float { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+        .balloon.correct-hit { background: #409440; box-shadow: 0 10px 0 #276527; }
+        .balloon.wrong-hit { background: #5f5f5f; opacity: 0.4; pointer-events: none; }
+
+        /* ---------- ЛОВИ ПАДАЮЩИЕ ГЛАГОЛЫ ---------- */
+        .catch-area {
+            background: #192f3f; border-radius: 50px; padding: 1rem; position: relative;
+            min-height: 380px; overflow: hidden; border: 3px solid #ebb550;
+        }
+        #fallingContainer {
+            position: relative; width: 100%; height: 300px; background: #10212e; border-radius: 40px;
+            border-bottom: 8px solid #7b9345;
+        }
+        .falling-word {
+            position: absolute; background: #e0a23b; border-radius: 30px; padding: 0.5rem 1.2rem;
+            font-size: 1.5rem; font-weight: 700; color: #1d2b36; border: 2px solid #ffd58c;
+            box-shadow: 0 6px 0 #8f6222; top: 0; left: 50%; transition: top 0.05s linear;
+        }
+        .basket {
+            position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%);
+            width: 140px; height: 70px; background: #a5752b; border-radius: 50px 50px 20px 20px;
+            border: 5px solid #fad275; display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; color: white; font-weight: bold; box-shadow: 0 8px 0 #5d431d;
+        }
+        .catch-score { font-size: 2rem; color: #fbd779; margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+<div class="mega-box">
+    <h1>⚡ IRREGULAR · CATCH ⚡</h1>
+    <div class="subhead">🔫 shooter · ✦ crossword · 🧠 memory · 🎈 balloons · 🌀 catch</div>
+
+    <div class="navbar">
+        <button class="navbtn active" data-game="shooter">🔫 СТРЕЛЯЛКИ</button>
+        <button class="navbtn" data-game="cross">✦ КРОССВОРД</button>
+        <button class="navbtn" data-game="memory">🧠 МЕМОРИ (3р)</button>
+        <button class="navbtn" data-game="balloon">🎈 ШАРИКИ</button>
+        <button class="navbtn" data-game="catch">🌀 ЛОВИТЬ</button>
+    </div>
+
+    <!-- SHOOTER -->
+    <div id="shooter-panel" class="game-panel active-panel"><div class="arena">
+        <div class="shooter-target">
+            <div class="target-v1" id="shootV1">be</div>
+            <div class="target-trans" id="shootTrans">быть</div>
+        </div>
+        <div class="shooter-row">
+            <input type="text" id="shootInputV2" class="shooter-input" placeholder="V2"><input type="text" id="shootInputV3" class="shooter-input" placeholder="V3">
+        </div>
+        <div style="text-align:center; margin:1rem"><button id="shootFire" class="shoot-btn">🔫 СТРЕЛЯТЬ</button></div>
+        <div style="display:flex; justify-content:space-between; color:#fcd286; font-size:1.8rem"><span>💥 <span id="shooterScore">0</span></span><button id="shooterNext" class="reset-mini">следующий</button></div>
+    </div></div>
+
+    <!-- CROSSWORD -->
+    <div id="cross-panel" class="game-panel"><div class="arena">
+        <div id="crossGrid" class="cross-grid"></div>
+        <div id="wordBank" class="wordbank"></div>
+        <button id="crossReset" class="reset-mini">🔄 новый кроссворд</button>
+    </div></div>
+
+    <!-- MEMORY -->
+    <div id="memory-panel" class="game-panel"><div class="arena">
+        <div class="round-tabs" id="memoryRoundTabs">
+            <button class="round-btn active-round" data-round="0">🔹 РАУНД 1</button>
+            <button class="round-btn" data-round="1">🔸 РАУНД 2</button>
+            <button class="round-btn" data-round="2">🔹 РАУНД 3</button>
+        </div>
+        <div class="memory-stats"><span>🧩 пары: <span id="memoryPairs">0</span>/9</span><span>↻ ходы: <span id="memoryMoves">0</span></span></div>
+        <div id="memoryGrid" class="memory-grid"></div>
+        <button id="memoryResetRound" class="reset-mini">🔄 заново раунд</button>
+    </div></div>
+
+    <!-- BALLOON -->
+    <div id="balloon-panel" class="game-panel"><div class="arena">
+        <div class="balloon-header">🎈 <span id="balloonCurrentV1">be</span></div>
+        <div id="balloonField" class="balloon-field"></div>
+        <div style="display:flex; justify-content:space-between; margin-top:1.5rem;">
+            <span style="color:#fcdb9f;font-size:2rem;" id="balloonScore">🎯 0</span>
+            <button id="balloonNext" class="reset-mini">🎈 следующий</button>
+        </div>
+    </div></div>
+
+    <!-- CATCH (падающие глаголы) -->
+    <div id="catch-panel" class="game-panel"><div class="arena">
+        <div class="catch-score">🧺 поймано: <span id="catchScore">0</span>  |  ❤️ жизни: <span id="catchLives">3</span></div>
+        <div class="catch-area">
+            <div id="fallingContainer"></div>
+            <div class="basket" id="basket">🧺</div>
+        </div>
+        <div style="display:flex; justify-content:center; gap:2rem; margin-top:2rem;">
+            <button id="catchStart" class="reset-mini">▶️ старт</button>
+            <button id="catchStop" class="reset-mini">⏹️ стоп</button>
+        </div>
+    </div></div>
+</div>
+
+<script>
+(function() {
+    // ==================== НОВЫЙ СПИСОК ИЗ 27 ГЛАГОЛОВ ====================
+    const verbs = [
+        { v1: "be", v2: "was/were", v3: "been", trans: "быть" },
+        { v1: "beat", v2: "beat", v3: "beaten", trans: "бить, колотить" },
+        { v1: "become", v2: "became", v3: "become", trans: "становиться" },
+        { v1: "begin", v2: "began", v3: "begun", trans: "начинать" },
+        { v1: "bend", v2: "bent", v3: "bent", trans: "сгибать, гнуть" },
+        { v1: "bite", v2: "bit", v3: "bitten", trans: "кусать" },
+        { v1: "blow", v2: "blew", v3: "blown", trans: "дуть, выдыхать" },
+        { v1: "break", v2: "broke", v3: "broken", trans: "ломать, разбивать" },
+        { v1: "bring", v2: "brought", v3: "brought", trans: "приносить" },
+        { v1: "build", v2: "built", v3: "built", trans: "строить" },
+        { v1: "buy", v2: "bought", v3: "bought", trans: "купить" },
+        { v1: "catch", v2: "caught", v3: "caught", trans: "ловить" },
+        { v1: "choose", v2: "chose", v3: "chosen", trans: "выбирать" },
+        { v1: "come", v2: "came", v3: "come", trans: "приходить" },
+        { v1: "cost", v2: "cost", v3: "cost", trans: "стоить" },
+        { v1: "cut", v2: "cut", v3: "cut", trans: "резать" },
+        { v1: "do", v2: "did", v3: "done", trans: "делать" },
+        { v1: "draw", v2: "drew", v3: "drawn", trans: "рисовать" },
+        { v1: "drink", v2: "drank", v3: "drunk", trans: "пить" },
+        { v1: "drive", v2: "drove", v3: "driven", trans: "водить" },
+        { v1: "eat", v2: "ate", v3: "eaten", trans: "есть" },
+        { v1: "fall", v2: "fell", v3: "fallen", trans: "падать" },
+        { v1: "feed", v2: "fed", v3: "fed", trans: "кормить" },
+        { v1: "feel", v2: "felt", v3: "felt", trans: "чувствовать" },
+        { v1: "fight", v2: "fought", v3: "fought", trans: "драться" },
+        { v1: "find", v2: "found", v3: "found", trans: "находить" },
+        { v1: "fly", v2: "flew", v3: "flown", trans: "летать" }
+    ];
+
+    // ********** SHOOTER **********
+    let shooterIdx = 0, shooterScore = 0;
+    const shootV1 = document.getElementById('shootV1'), shootTrans = document.getElementById('shootTrans');
+    const inV2 = document.getElementById('shootInputV2'), inV3 = document.getElementById('shootInputV3');
+    const shooterSpan = document.getElementById('shooterScore');
+    function updateShooter() {
+        const v = verbs[shooterIdx];
+        shootV1.innerText = v.v1; shootTrans.innerText = v.trans;
+        shooterSpan.innerText = shooterScore;
+    }
+    document.getElementById('shootFire').addEventListener('click', () => {
+        const v = verbs[shooterIdx];
+        const v2list = v.v2.toLowerCase().split('/').map(s=>s.trim());
+        const v3list = v.v3.toLowerCase().split('/').map(s=>s.trim());
+        const inputV2 = inV2.value.trim().toLowerCase(), inputV3 = inV3.value.trim().toLowerCase();
+        if (v2list.includes(inputV2) && v3list.includes(inputV3)) {
+            shooterScore++; shooterIdx = (shooterIdx + 1) % verbs.length; updateShooter(); inV2.value = ''; inV3.value = '';
+        } else alert(`❌ Правильно: V2 = ${v.v2}, V3 = ${v.v3}`);
+    });
+    document.getElementById('shooterNext').addEventListener('click', () => { shooterIdx = (shooterIdx + 1) % verbs.length; updateShooter(); inV2.value = ''; inV3.value = ''; });
+    updateShooter();
+
+    // ********** CROSSWORD (полное поле + подсветка) **********
+    const crossWords = verbs.slice(0, 15).map(v => v.v1);
+    function generateCrossGrid() {
+        const size = 15; let grid = Array(size).fill().map(()=>Array(size).fill(''));
+        crossWords.forEach((word, idx) => {
+            let placed = false; let attempts = 0;
+            while (!placed && attempts < 800) {
+                const dir = Math.random()<0.5?'across':'down'; const r = Math.floor(Math.random()*size); const c = Math.floor(Math.random()*size);
+                if (dir === 'across' && c+word.length<=size) {
+                    let ok = true;
+                    for (let i=0;i<word.length;i++) if (grid[r][c+i]!=='' && grid[r][c+i]!==word[i]) ok = false;
+                    if (ok) { for (let i=0;i<word.length;i++) grid[r][c+i]=word[i]; placed = true; }
+                } else if (dir === 'down' && r+word.length<=size) {
+                    let ok = true;
+                    for (let i=0;i<word.length;i++) if (grid[r+i][c]!=='' && grid[r+i][c]!==word[i]) ok = false;
+                    if (ok) { for (let i=0;i<word.length;i++) grid[r+i][c]=word[i]; placed = true; }
+                } attempts++;
+            }
+        });
+        const letters = 'abcdefghijklmnopqrstuvwxyz';
+        for (let r=0; r<size; r++) for (let c=0; c<size; c++) if (grid[r][c]==='') grid[r][c] = letters[Math.floor(Math.random()*letters.length)];
+        return grid;
+    }
+    let crossGridData = generateCrossGrid();
+    let crossFound = new Array(15).fill(false);
+    function renderCross() {
+        const gridDiv = document.getElementById('crossGrid');
+        gridDiv.innerHTML = '';
+        for (let r=0; r<15; r++) for (let c=0; c<15; c++) {
+            const cell = document.createElement('div'); cell.className = 'cross-cell';
+            cell.dataset.row = r; cell.dataset.col = c;
+            cell.textContent = crossGridData[r][c].toUpperCase();
+            gridDiv.appendChild(cell);
+        }
+        const bank = document.getElementById('wordBank');
+        bank.innerHTML = '';
+        crossWords.forEach((w,i) => {
+            const tok = document.createElement('span'); tok.className = `wordtoken ${crossFound[i]?'found':''}`;
+            tok.dataset.index = i; tok.textContent = `${w} (${verbs.find(v=>v.v1===w).trans})`;
+            tok.addEventListener('click', ()=>highlightWord(i));
+            bank.appendChild(tok);
+        });
+    }
+    function highlightWord(idx) {
+        if (crossFound[idx]) return;
+        const word = crossWords[idx]; const size = 15;
+        for (let r=0; r<size; r++) for (let c=0; c<=size-word.length; c++) {
+            let match = true;
+            for (let i=0; i<word.length; i++) if (crossGridData[r][c+i] !== word[i]) { match = false; break; }
+            if (match) {
+                for (let i=0; i<word.length; i++) {
+                    const cell = document.querySelector(`.cross-cell[data-row="${r}"][data-col="${c+i}"]`);
+                    if (cell) cell.classList.add('highlight');
+                }
+                crossFound[idx] = true; document.querySelector(`.wordtoken[data-index="${idx}"]`).classList.add('found');
+                return;
+            }
+        }
+        for (let r=0; r<=size-word.length; r++) for (let c=0; c<size; c++) {
+            let match = true;
+            for (let i=0; i<word.length; i++) if (crossGridData[r+i][c] !== word[i]) { match = false; break; }
+            if (match) {
+                for (let i=0; i<word.length; i++) {
+                    const cell = document.querySelector(`.cross-cell[data-row="${r+i}"][data-col="${c}"]`);
+                    if (cell) cell.classList.add('highlight');
+                }
+                crossFound[idx] = true; document.querySelector(`.wordtoken[data-index="${idx}"]`).classList.add('found');
+                return;
+            }
+        }
+        alert('не найдено (странно)');
+    }
+    document.getElementById('crossReset').addEventListener('click', ()=>{
+        crossGridData = generateCrossGrid(); crossFound = new Array(15).fill(false); renderCross();
+    });
+    renderCross();
+
+    // ********** MEMORY 3 раунда (по 9 глаголов) **********
+    let memoryRound = 0; const roundSize = 9;
+    let memCards = [], memFlipped = [], memPairs = 0, memMoves = 0, memLock = false;
+    function buildMemDeck(round) {
+        const start = round * roundSize; const sel = verbs.slice(start, start+roundSize);
+        let deck = [];
+        sel.forEach((v, idx) => {
+            deck.push({ pairId: idx, value: v.v1, type: 'V1', matched: false });
+            deck.push({ pairId: idx, value: v.v2.split('/')[0].trim(), type: 'V2', matched: false });
+        });
+        return deck.sort(()=>Math.random()-0.5).map(c=>({...c, flipped: false}));
+    }
+    function initMemRound() {
+        memCards = buildMemDeck(memoryRound); memFlipped = []; memPairs = 0; memMoves = 0; memLock = false; renderMem();
+    }
+    function renderMem() {
+        const grid = document.getElementById('memoryGrid');
+        grid.innerHTML = memCards.map((c,i)=>`<div class="memory-card ${c.matched?'matched':''} ${c.flipped?'flipped':''}" data-index="${i}">${c.flipped||c.matched?c.value:'❓'}</div>`).join('');
+        document.getElementById('memoryPairs').innerText = memPairs; document.getElementById('memoryMoves').innerText = memMoves;
+    }
+    document.getElementById('memoryGrid').addEventListener('click', (e)=>{
+        const card = e.target.closest('.memory-card'); if (!card||memLock) return;
+        const idx = card.dataset.index; const c = memCards[idx];
+        if (c.matched || c.flipped) return;
+        c.flipped = true; memFlipped.push(idx); renderMem();
+        if (memFlipped.length === 2) {
+            memLock = true; memMoves++;
+            const i1=memFlipped[0], i2=memFlipped[1], c1=memCards[i1], c2=memCards[i2];
+            if (c1.pairId === c2.pairId) {
+                c1.matched=true; c2.matched=true; memPairs++; c1.flipped=false; c2.flipped=false; memFlipped=[]; memLock=false; renderMem();
+            } else setTimeout(()=>{ memCards[i1].flipped=false; memCards[i2].flipped=false; memFlipped=[]; memLock=false; renderMem(); }, 600);
+        }
+    });
+    document.querySelectorAll('.round-btn').forEach(b=>{ b.addEventListener('click', (e)=>{
+        document.querySelectorAll('.round-btn').forEach(r=>r.classList.remove('active-round')); b.classList.add('active-round');
+        memoryRound = parseInt(b.dataset.round); initMemRound();
+    })});
+    document.getElementById('memoryResetRound').addEventListener('click', initMemRound);
+    initMemRound();
+
+    // ********** BALLOON **********
+    let balloonIdx = 0, balloonScore = 0;
+    const balloonV1 = document.getElementById('balloonCurrentV1');
+    const balloonField = document.getElementById('balloonField');
+    function spawnBalloons() {
+        const v = verbs[balloonIdx]; balloonV1.innerText = v.v1;
+        const correctV2 = v.v2.split('/')[0].trim();
+        let opts = [{ text: correctV2, correct: true }];
+        while (opts.length < 5) {
+            const rand = verbs[Math.floor(Math.random()*verbs.length)].v2.split('/')[0].trim();
+            if (!opts.some(o=>o.text===rand) && rand!==correctV2) opts.push({ text: rand, correct: false });
+        }
+        opts.sort(()=>Math.random()-0.5);
+        balloonField.innerHTML = opts.map(o=>`<div class="balloon" data-correct="${o.correct}">${o.text}</div>`).join('');
+    }
+    balloonField.addEventListener('click', (e)=>{
+        const ball = e.target.closest('.balloon'); if(!ball) return;
+        if(ball.dataset.correct==='true') { ball.classList.add('correct-hit'); balloonScore++; document.getElementById('balloonScore').innerText = `🎯 ${balloonScore}`; ball.style.pointerEvents='none'; }
+        else ball.classList.add('wrong-hit');
+    });
+    document.getElementById('balloonNext').addEventListener('click', ()=>{ balloonIdx = (balloonIdx+1)%verbs.length; spawnBalloons(); });
+    spawnBalloons();
+
+    // ********** CATCH (падающие глаголы) **********
+    let catchActive = false, catchInterval = null;
+    let catchScore = 0, catchLives = 3;
+    const fallingContainer = document.getElementById('fallingContainer');
+    const basket = document.getElementById('basket');
+    let basketX = 50; // % from left
+    let fallingWords = [];
+
+    function updateBasketPosition(e) {
+        if (!catchActive) return;
+        const rect = fallingContainer.getBoundingClientRect();
+        const mouseX = e.clientX - rect.left;
+        let percent = Math.max(0, Math.min(100, (mouseX / rect.width) * 100));
+        basketX = percent;
+        basket.style.left = percent + '%';
+        basket.style.transform = 'translateX(-50%)';
+    }
+    fallingContainer.addEventListener('mousemove', updateBasketPosition);
+
+    function spawnFallingWord() {
+        if (!catchActive) return;
+        const v = verbs[Math.floor(Math.random() * verbs.length)];
+        const isCorrect = Math.random() > 0.5; // 50% правильных
+        const word = isCorrect ? v.v2.split('/')[0].trim() : verbs[Math.floor(Math.random()*verbs.length)].v2.split('/')[0].trim();
+        const el = document.createElement('div');
+        el.className = 'falling-word';
+        el.textContent = word;
+        el.dataset.correct = isCorrect ? 'true' : 'false';
+        el.style.left = Math.random() * 80 + 10 + '%';
+        el.style.top = '0px';
+        fallingContainer.appendChild(el);
+        const wordId = Date.now() + Math.random();
+        el.dataset.id = wordId;
+        fallingWords.push({ el, top: 0, speed: 1 + Math.random() * 2, id: wordId, correct: isCorrect });
+    }
+
+    function gameLoop() {
+        if (!catchActive) return;
+        for (let i = fallingWords.length-1; i>=0; i--) {
+            const f = fallingWords[i];
+            f.top += f.speed;
+            f.el.style.top = f.top + 'px';
+            // collision with basket
+            const basketRect = basket.getBoundingClientRect();
+            const wordRect = f.el.getBoundingClientRect();
+            if (wordRect.bottom >= basketRect.top && wordRect.left < basketRect.right && wordRect.right > basketRect.left) {
+                if (f.correct) { catchScore++; document.getElementById('catchScore').innerText = catchScore; }
+                else { catchLives--; document.getElementById('catchLives').innerText = catchLives; if (catchLives <= 0) { alert('💔 Game over'); stopCatch(); } }
+                f.el.remove(); fallingWords.splice(i,1);
+            } else if (f.top > 280) { // пропало
+                if (f.correct) { catchLives--; document.getElementById('catchLives').innerText = catchLives; if (catchLives<=0) { alert('💔 Game over'); stopCatch(); } }
+                f.el.remove(); fallingWords.splice(i,1);
+            }
+        }
+        requestAnimationFrame(gameLoop);
+    }
+
+    function startCatch() {
+        if (catchActive) return;
+        catchActive = true; catchScore = 0; catchLives = 3;
+        document.getElementById('catchScore').innerText = '0'; document.getElementById('catchLives').innerText = '3';
+        fallingWords.forEach(f => f.el.remove());
+        fallingWords = [];
+        setInterval(() => { if (catchActive) spawnFallingWord(); }, 1000);
+        requestAnimationFrame(gameLoop);
+    }
+    function stopCatch() { catchActive = false; }
+    document.getElementById('catchStart').addEventListener('click', startCatch);
+    document.getElementById('catchStop').addEventListener('click', stopCatch);
+
+    // ********** TABS **********
+    const navbtns = document.querySelectorAll('.navbtn');
+    const panels = { shooter: document.getElementById('shooter-panel'), cross: document.getElementById('cross-panel'), memory: document.getElementById('memory-panel'), balloon: document.getElementById('balloon-panel'), catch: document.getElementById('catch-panel') };
+    navbtns.forEach(btn => { btn.addEventListener('click', ()=>{
+        navbtns.forEach(b=>b.classList.remove('active')); btn.classList.add('active');
+        Object.values(panels).forEach(p=>p.classList.remove('active-panel')); panels[btn.dataset.game].classList.add('active-panel');
+    })});
+})();
+</script>
+</body>
+</html>
